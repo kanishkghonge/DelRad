@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DelRad - Registration & Payment</title>
+    <title>DelRad - Registration & Payment | HotSeat@22</title>
     <link rel="icon" href="photos/favicon.jpg">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
             </a>
             <nav class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="course-design.html">Course Details & Faculty</a>
+                <a href="course-design.html">Course Details & Schedule</a>
                 <a href="registration.html">Registration & Payment</a>
                 <a href="scholarship.html">Scholarships</a>
             </nav>
@@ -29,27 +29,34 @@
     </header>
 
     <main style="padding-top: 100px;">
-        <!-- Course Highlights & Registration Info -->
-        <section class="section" id="registration-info">
+        <!-- Course Info -->
+        <section class="section" id="registration-info" style="padding-bottom: 3rem;">
             <div class="container">
                 <div class="grid-2">
                     <div class="info-box glass-box">
-                        <h2 class="section-title">Forthcoming Course</h2>
+                        <span class="badge" style="display: inline-block; margin-bottom: 1rem;">HOTSEAT@22 • ONSITE</span>
+                        <h2 class="section-title" style="font-size: 2.2rem;">22nd Radiology Resident's HOT SEAT Review Course-2027</h2>
                         <ul class="info-list">
-                            <li><i class="fas fa-calendar-alt"></i> <strong>Dates:</strong> 14th, 15th & 16th August 2026</li>
-                            <li><i class="fas fa-clock"></i> <strong>Timing:</strong> Day 1 & 2: 8 am to 8 pm | Day 3: 8 am to 7 pm</li>
-                            <li><i class="fas fa-map-marker-alt"></i> <strong>Venue:</strong> Auditorium, Apollo Hospital Indraprastha, Sarita Vihar, New Delhi, India</li>
+                            <li><i class="fas fa-calendar-alt"></i> <span><strong>Dates:</strong> 19th, 20th &amp; 21st February 2027</span></li>
+                            <li><i class="fas fa-clock"></i> <span><strong>Timing:</strong> 8 AM to 8 PM with intermittent breaks</span></li>
+                            <li><i class="fas fa-map-marker-alt"></i> <span><strong>Venue:</strong> Auditorium, Indraprastha Apollo Hospital, Sarita Vihar, New Delhi, India</span></li>
                         </ul>
+                        <table class="fee-table">
+                            <thead><tr><th>Registration Category</th><th>Course Fee</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Early</strong> – on or before 31st January 2027</td><td>₹8,000</td></tr>
+                                <tr><td><strong>Regular</strong> – after 31st January 2027</td><td>₹9,000</td></tr>
+                                <tr><td>Single day [Day 1 / 2 / 3]</td><td>₹3,500</td></tr>
+                            </tbody>
+                        </table>
                         <div class="steps-box">
-                            <h3>Steps to register</h3>
-                            <p><strong>Step 1:</strong> Pay the amount specified by following the details mentioned here.</p>
-                            <a href="#pay" class="btn btn-primary">Pay</a>
-                            <p class="mt-3"><strong>Step 2:</strong> Fill the form linked below, upon successfully completing step 1.</p>
-                            <a href="https://forms.gle/pq3WPvHya4Has9vZA" target="_blank" class="btn btn-secondary">Form</a>
-                            <p class="small-text mt-3" style="color: var(--text-main); font-size: 0.9rem;">Upon successful verification of your payment, You will receive an acknowledgement email within a week. In case of any assistance or query, feel free to reach out to- 📞 +91-11-71792065, +91-9811135957 ✉ email protected</p>
+                            <h3>How to register</h3>
+                            <p><strong>Step 1:</strong> Fill in your details in the registration form.</p>
+                            <p><strong>Step 2:</strong> Pay the course fee by UPI (QR code / UPI ID) or NEFT / IMPS – details are shown in the form.</p>
+                            <p><strong>Step 3:</strong> Come back and enter your <strong>Transaction ID (UTR)</strong> to confirm your booking.</p>
+                            <a href="#register" class="btn btn-pink mt-3">Start Registration</a>
                         </div>
                     </div>
-                    
                     <div class="quick-links-box">
                         <div class="q-links">
                             <a href="course-design.html" class="q-link-card"><i class="fas fa-book-open"></i> Course Design</a>
@@ -62,33 +69,182 @@
             </div>
         </section>
 
-        <!-- Payment Methods -->
-        <section class="section bg-light" id="pay">
+        <!-- Registration Form -->
+        <section class="section bg-light" id="register" style="padding-top: 3rem;">
             <div class="container">
-                <h2 class="section-title text-center">Payment Methods</h2>
-                <div class="grid-2 mt-5">
-                    <div class="payment-card">
-                        <h3>1. UPI Payment</h3>
-                        <p>UPI the corresponding amount to the UPI ID- <strong>9811135957m@pnb</strong> or you can also use the QR code given below.</p>
-                        <!-- QR Code -->
-                        <div class="qr-placeholder mt-3" style="text-align: center;"><img src="photos/qrcode.jpg" alt="UPI QR Code" style="max-width: 250px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);"></div>
-                    </div>
-                    <div class="payment-card">
-                        <h3>2. NEFT / Bank Transfer</h3>
-                        <p>You can also send the corresponding amount by NEFT. Account details:</p>
-                        <ul class="bank-details mt-3">
-                            <li><strong>Name:</strong> DELRAD - RADIOLOGY RESIDENT COURSES [D-RRC]</li>
-                            <li><strong>Bank A/c No.:</strong> 50762413000947</li>
-                            <li><strong>IFSC Code:</strong> PUNB0507610</li>
-                            <li><strong>Branch:</strong> Punjab National Bank, Apollo Hospital Branch, Sarita Vihar, New Delhi- 110076 (INDIA)</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="important-note glass-box mt-5" style="padding: 2rem; border-left: 6px solid #f59e0b; background: #fffbeb;">
-                    <h3 style="color: #d97706; margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle"></i> IMPORTANT!</h3>
-                    <p>Make sure you fill the form linked below upon completion of payment, in order to successfully complete the registration for the course.</p>
-                    <a href="https://forms.gle/pq3WPvHya4Has9vZA" target="_blank" class="btn btn-primary mt-3">Registration Form</a>
-                    <p class="mt-3 text-muted">For any assistance or query, feel free to reach out to-📞 +91-11-71792065, +91-9811135957 ✉ email protected</p>
+                <h2 class="section-title text-center">Online Registration</h2>
+                <div class="reg-card">
+                    <ol class="reg-progress" aria-label="Registration progress">
+                        <li class="active" data-step-dot="1"><span>1</span> Your Details</li>
+                        <li data-step-dot="2"><span>2</span> Payment</li>
+                        <li data-step-dot="3"><span>3</span> Booking Confirmed</li>
+                    </ol>
+
+                    <form id="regForm" novalidate>
+                        <!-- Splitforms reserved fields -->
+                        <input type="hidden" name="access_key" id="sfAccessKey">
+                        <input type="hidden" name="subject" value="New Registration – HotSeat@22 (Feb 2027)">
+                        <input type="hidden" name="from_name" value="DelRad Website">
+                        <input type="hidden" name="course" value="22nd Radiology Resident's HOT SEAT Review Course-2027 (19-21 Feb 2027)">
+                        <input type="hidden" name="form_loaded_at" id="sfLoadedAt">
+                        <input type="hidden" name="amount_payable" id="amountPayable">
+                        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+                        <!-- STEP 1 -->
+                        <fieldset class="reg-step active" data-step="1">
+                            <legend>Step 1 – Your Details</legend>
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="f-name">Full Name (as on certificate) *</label>
+                                    <input id="f-name" name="full_name" type="text" required placeholder="Dr. Firstname Lastname">
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-email">Email *</label>
+                                    <input id="f-email" name="email" type="email" required placeholder="you@example.com">
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-mobile">Mobile (WhatsApp) *</label>
+                                    <input id="f-mobile" name="mobile" type="tel" required pattern="[+0-9\s\-]{10,15}" placeholder="10-digit mobile number">
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-program">Course Pursuing *</label>
+                                    <select id="f-program" name="program" required>
+                                        <option value="">Select…</option>
+                                        <option>MD Radiology</option>
+                                        <option>DNB Radiology</option>
+                                        <option>DMRD / Diploma</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-year">Year of Residency *</label>
+                                    <select id="f-year" name="residency_year" required>
+                                        <option value="">Select…</option>
+                                        <option>1st Year</option>
+                                        <option>2nd Year</option>
+                                        <option>3rd Year</option>
+                                        <option>Exam-going / Passed out</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-exam">Expected Final Exam (Month / Year)</label>
+                                    <input id="f-exam" name="final_exam" type="text" placeholder="e.g. June 2027">
+                                </div>
+                                <div class="form-field full">
+                                    <label for="f-inst">Institution / Hospital *</label>
+                                    <input id="f-inst" name="institution" type="text" required placeholder="Name of your institute">
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-city">City *</label>
+                                    <input id="f-city" name="city" type="text" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-state">State *</label>
+                                    <input id="f-state" name="state" type="text" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-cat">Registration Category *</label>
+                                    <select id="f-cat" name="registration_category" required>
+                                        <option value="">Select…</option>
+                                        <option value="Early registration (on or before 31 Jan 2027)" data-fee="8000">Early registration – on or before 31 Jan 2027 – ₹8,000</option>
+                                        <option value="Regular registration (after 31 Jan 2027)" data-fee="9000">Regular registration – after 31 Jan 2027 – ₹9,000</option>
+                                        <option value="Single day registration" data-fee="3500">Single day registration – ₹3,500</option>
+                                    </select>
+                                </div>
+                                <div class="form-field" id="dayField" hidden>
+                                    <label for="f-day">Which day? *</label>
+                                    <select id="f-day" name="single_day">
+                                        <option value="">Select…</option>
+                                        <option>Day 1 – Fri, 19 Feb 2027</option>
+                                        <option>Day 2 – Sat, 20 Feb 2027</option>
+                                        <option>Day 3 – Sun, 21 Feb 2027</option>
+                                    </select>
+                                </div>
+                                <div class="form-field full">
+                                    <label>Hot Seat Session participation *</label>
+                                    <div class="radio-row">
+                                        <label class="radio-pill"><input type="radio" name="hot_seat_role" value="HOT SEAT Volunteer" required> Yes, of course – HOT SEAT Volunteer</label>
+                                        <label class="radio-pill"><input type="radio" name="hot_seat_role" value="Observer"> No, I will prefer to observe</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="form-error" data-error="1" role="alert"></p>
+                            <div class="form-actions">
+                                <span></span>
+                                <button type="button" class="btn btn-primary" data-next>Continue to Payment <i class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </fieldset>
+
+                        <!-- STEP 2 -->
+                        <fieldset class="reg-step" data-step="2">
+                            <legend>Step 2 – Pay &amp; enter Transaction ID</legend>
+                            <div class="amount-due">Amount payable: <strong id="amountText">—</strong> <span id="catText" class="text-muted"></span></div>
+                            <div class="radio-row mb-4" role="radiogroup" aria-label="Payment method">
+                                <label class="radio-pill"><input type="radio" name="payment_method" value="UPI" checked> <i class="fas fa-qrcode"></i> UPI</label>
+                                <label class="radio-pill"><input type="radio" name="payment_method" value="NEFT / IMPS"> <i class="fas fa-university"></i> NEFT / IMPS Bank Transfer</label>
+                            </div>
+                            <div class="upi-box" id="payUpi">
+                                <div class="upi-qr">
+                                    <img src="photos/qrcode.jpg" alt="UPI QR code for DelRad">
+                                </div>
+                                <div class="upi-info">
+                                    <div class="pay-amount">Pay <strong data-amount>—</strong> <span data-cat></span></div>
+                                    <p class="mb-3">Scan the QR code with any UPI app (Google Pay, PhonePe, Paytm, BHIM…) or pay to the UPI ID below.</p>
+                                    <div class="upi-id">
+                                        <span>UPI ID:</span> <strong id="upiId">9811135957m@pnb</strong>
+                                        <button type="button" class="copy-btn" id="copyUpi"><i class="far fa-copy"></i> Copy</button>
+                                    </div>
+                                    <ol class="upi-steps">
+                                        <li>Open your UPI app and pay exactly <strong data-amount>—</strong>.</li>
+                                        <li>Open the payment receipt and find the <strong>UPI Transaction ID / UTR</strong> (usually a 12-digit number).</li>
+                                        <li>Come back to this page and enter it below.</li>
+                                    </ol>
+                                    <p class="warn"><i class="fas fa-exclamation-triangle"></i> Your registration will <strong>not</strong> be submitted without a valid transaction ID. Please keep this page open while you pay.</p>
+                                </div>
+                            </div>
+                            <div class="upi-box neft-box" id="payNeft" hidden>
+                                <div class="neft-icon"><i class="fas fa-university"></i></div>
+                                <div class="upi-info">
+                                    <div class="pay-amount">Pay <strong data-amount>—</strong> <span data-cat></span></div>
+                                    <p class="mb-3">Transfer the amount by NEFT / IMPS to the account below:</p>
+                                    <ul class="bank-details">
+                                        <li><strong>Account Name:</strong> RADIOLOGY RESIDENT COURSES</li>
+                                        <li><strong>Bank A/c No.:</strong> 50762413000947 <button type="button" class="copy-btn" data-copy="50762413000947"><i class="far fa-copy"></i> Copy</button></li>
+                                        <li><strong>IFSC Code:</strong> PUNB0507610 <button type="button" class="copy-btn" data-copy="PUNB0507610"><i class="far fa-copy"></i> Copy</button></li>
+                                        <li><strong>Bank:</strong> Punjab National Bank, Apollo Hospital Branch, Sarita Vihar, New Delhi-110076, India</li>
+                                    </ul>
+                                    <p class="warn"><i class="fas fa-exclamation-triangle"></i> After the transfer, enter the <strong>NEFT / IMPS UTR / reference number</strong> below. Your registration will <strong>not</strong> be submitted without it.</p>
+                                </div>
+                            </div>
+                            <div class="form-grid mt-4">
+                                <div class="form-field">
+                                    <label for="f-txn" id="txnLabel">UPI Transaction ID / UTR *</label>
+                                    <input id="f-txn" name="transaction_id" type="text" required inputmode="text" autocomplete="off" placeholder="e.g. 412345678901" maxlength="35">
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-payer">Name / UPI ID / account used for payment</label>
+                                    <input id="f-payer" name="payer_name" type="text" placeholder="If paid from someone else's account">
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-paid">Amount Paid (₹) *</label>
+                                    <input id="f-paid" name="amount_paid" type="text" inputmode="numeric" required pattern="[0-9,]{3,6}" placeholder="e.g. 8000">
+                                </div>
+                                <div class="form-field">
+                                    <label for="f-pdate">Date of Payment *</label>
+                                    <input id="f-pdate" name="payment_date" type="date" required>
+                                </div>
+                                <div class="form-field full">
+                                    <label class="check-row"><input type="checkbox" id="f-confirm" required> I confirm I have completed the payment and the transaction ID above is correct.</label>
+                                </div>
+                            </div>
+                            <p class="form-error" data-error="2" role="alert"></p>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" data-back><i class="fas fa-arrow-left"></i> Back</button>
+                                <button type="submit" class="btn btn-pink" id="submitBtn">Complete Registration</button>
+                            </div>
+                        </fieldset>
+
+                    </form>
                 </div>
             </div>
         </section>
@@ -103,12 +259,12 @@
                         <li>Indraprastha Apollo Hospital, Delhi is along the Delhi-Mathura Road at Sarita Vihar. The nearest Metro station is "Apollo-Jasola".</li>
                         <li>If you are using your own mode of transport and coming from the Ashram side, take the 2nd gate for the hospital on your left side. Tell the security guard that you are here to attend the Radiology Resident's 'Hot seat' Review Course at Auditorium, Indraprastha Apollo Hospital, New Delhi. It is advisable to carry the print-out / photocopy of the brochure or the registration acknowledgement copy. Follow the signage to auditorium and park your car in front of the Auditorium or the region of Heli-pad (open space in front of Auditorium).</li>
                         <li>Find the registration desk for the Radiology Resident's 'Hot seat' Review Course at Auditorium and check your details. Collect your delegate kit and the badge, which will ensure your entry to the venue. Kindly call 9811135957, in case of any problem/difficulty.</li>
-                        <li>We need to stick to time and will start on time at 8:00 AM. Kindly reach the venue on time and do not miss any of the session. We have included extensive late evening spotter sessions with discussions during this course to ensure emphasis on this crucial component of Radiology examinations. With an objective to maximize the learning opportunities, we have incorporated extended course timings from 8:00 AM to 8:00 PM on days 1 & 2 and from 8:00 AM to 7:00 PM on day 3.</li>
+                        <li>We need to stick to time and will start on time at 8:00 AM. Kindly reach the venue on time and do not miss any of the session. We have included extensive late evening spotter sessions with discussions during this course to ensure emphasis on this crucial component of Radiology examinations. With an objective to maximize the learning opportunities, we have incorporated extended course timings from 8:00 AM to 8:00 PM with intermittent breaks.</li>
                         <li>It is advisable to carry a pen and notebook, to better serve your learning objectives.</li>
                         <li>Keep your mobile phones off or on the silent mode only. You can go outside the auditorium to attend to any important call.</li>
                         <li>Radiology Resident's 'Hot seat' Review Course is designed to train the residents for approach to an unknown case, film reading and general viva sessions. 'Case-based reviews' will highlight teaching points and imaging checklists. It is advisable to be ready for intense learning activity for the whole day and revise in the evening.</li>
-                        <li>The highlights of the course include ‘Case-based system-wise HOT-SEAT Review Sessions’ and ‘VIVA Sessions on unknown case films’ for real-exam simulation along with individual feedbacks. Demo sessions will cover ‘Drugs & Devices in Interventional Radiology’, 'Mammography Interpretation', ‘Radiological Contrast Media’, ‘Radiological Procedures’ and ‘Radiography/Radiation Equipments’. The demo session on Radiological procedures will specifically cover BARIUM studies –technique and interpretation. ‘Short teaching sessions’ and ‘Spotters Sessions’ are other key components of the course.</li>
-                        <li>Total of 20 students will receive Certificates of Appreciation based on their performance during the ‘hot-seat reviews’. Top-scorers award and Spot prizes will be given for the Spotter sessions. Certificates of Distinction will be awarded to the top three students for overall outstanding performance during the course. Soft copy of select course material will also be provided. If you have not given your names for the hot seat reviews during the registration, you may still submit your name at the venue.</li>
+                        <li>The highlights of the course include ‘Case-based system-wise HOT-SEAT Review Sessions’ and ‘VIVA Sessions on unknown case films’ for real-exam simulation along with individual feedbacks. Demo sessions will cover ‘Drugs & Devices in Interventional Radiology’, ‘Radiological Contrast Media’, ‘Radiological Procedures [HSG &amp; MCU]’, ‘Barium studies’, ‘Radiology physics’ and ‘Radiography/Radiation Equipments’. ‘Short teaching sessions’ and ‘Spotters Sessions’ are other key components of the course.</li>
+                        <li>Total of 18 students will receive Certificates of Appreciation based on their performance during the ‘hot-seat reviews’. Top-scorers award and Spot prizes will be given for the Spotter sessions. Certificates of Distinction will be awarded to the top three students for overall outstanding performance during the course. Soft copy of select course material will also be provided. If you have not given your names for the hot seat reviews during the registration, you may still submit your name at the venue.</li>
                         <li>This three-day course will cover the major topics in all major systems, which are important from exam point of view. If you are ready with the theory, it is much better.</li>
                         <li>Also feel free to bring your list of queries and ask whenever time permits.</li>
                         <li>Kindly collect your certificates for the course and also submit the feedback forms, before you leave. Make sure to write your correct email IDs on the feedback forms, so that the soft copy of the select presentations can be mailed to you.</li>
@@ -130,6 +286,8 @@
                     <h3>Contact Us</h3>
                     <p><i class="fas fa-phone text-primary"></i> +91-11-71792065, +91-9811135957</p>
                     <p><i class="fas fa-envelope text-primary"></i> <a href="mailto:delrad.in@gmail.com">delrad.in@gmail.com</a></p>
+                    <p><i class="fas fa-envelope text-primary"></i> <a href="mailto:radiologyhotseatreviews@gmail.com">radiologyhotseatreviews@gmail.com</a></p>
+                    <p><i class="fab fa-facebook text-primary"></i> Facebook: DelRad</p>
                 </div>
                 <div class="footer-location">
                     <h3>Location</h3>
@@ -138,9 +296,139 @@
                 </div>
             </div>
             <div class="footer-bottom text-center mt-4 pt-3 border-top">
-                <p>&copy; 2026 DelRad - Radiology Resident Courses. All rights reserved.</p>
+                <p>&copy; 2027 DelRad - Radiology Resident Courses. All rights reserved.</p>
             </div>
         </div>
     </footer>
+    <script>
+        // Splitforms access key (public by design – it only lets this form submit).
+        const SPLITFORMS_ACCESS_KEY = '6f70e3e2a596483596a04040c2e0c820';
+
+        (function () {
+            const form = document.getElementById('regForm');
+            const steps = form.querySelectorAll('.reg-step');
+            const dots = document.querySelectorAll('[data-step-dot]');
+            const cat = document.getElementById('f-cat');
+            const day = document.getElementById('f-day');
+            const txn = document.getElementById('f-txn');
+            const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+            document.getElementById('sfAccessKey').value = SPLITFORMS_ACCESS_KEY;
+            document.getElementById('sfLoadedAt').value = Date.now();
+            document.getElementById('f-pdate').valueAsDate = new Date();
+
+            // Pre-select early / regular based on today's date
+            const early = new Date() <= new Date('2027-01-31T23:59:59+05:30');
+            cat.selectedIndex = early ? 1 : 2;
+            if (!early) cat.options[1].disabled = true;
+
+            function syncCategory() {
+                const single = cat.value.startsWith('Single');
+                document.getElementById('dayField').hidden = !single;
+                day.required = single;
+                const fee = cat.selectedOptions[0]?.dataset.fee || '';
+                document.getElementById('amountPayable').value = fee ? inr(fee) : '';
+                document.getElementById('amountText').textContent = fee ? inr(fee) : '—';
+                document.querySelectorAll('[data-amount]').forEach(el => el.textContent = fee ? inr(fee) : '—');
+                const label = cat.value ? (single ? 'Single day' + (day.value ? ' – ' + day.value : '') : cat.value.split(' (')[0]) : '';
+                document.querySelectorAll('[data-cat]').forEach(el => el.textContent = label ? '(' + label + ')' : '');
+                document.getElementById('catText').textContent = cat.value ? '(' + cat.value + (single && day.value ? ', ' + day.value : '') + ')' : '';
+                if (fee && !document.getElementById('f-paid').dataset.touched) document.getElementById('f-paid').value = fee;
+            }
+            cat.addEventListener('change', syncCategory);
+            day.addEventListener('change', syncCategory);
+            document.getElementById('f-paid').addEventListener('input', e => e.target.dataset.touched = 1);
+            syncCategory();
+
+            form.querySelectorAll('[name=payment_method]').forEach(r => r.addEventListener('change', () => {
+                const neft = form.payment_method.value !== 'UPI';
+                document.getElementById('payUpi').hidden = neft;
+                document.getElementById('payNeft').hidden = !neft;
+                document.getElementById('txnLabel').textContent = neft ? 'NEFT / IMPS UTR / Reference No. *' : 'UPI Transaction ID / UTR *';
+                txn.placeholder = neft ? 'e.g. PUNBN12345678901' : 'e.g. 412345678901';
+            }));
+
+            function show(n) {
+                steps.forEach(s => s.classList.toggle('active', s.dataset.step == n));
+                dots.forEach(d => {
+                    d.classList.toggle('active', d.dataset.stepDot == n);
+                    d.classList.toggle('done', d.dataset.stepDot < n);
+                });
+                document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function validate(stepEl) {
+                const errBox = stepEl.querySelector('.form-error');
+                let firstBad = null;
+                stepEl.querySelectorAll('input, select').forEach(el => {
+                    el.classList.remove('invalid');
+                    if (el.type === 'hidden' || el.name === 'botcheck' || el.closest('[hidden]')) return;
+                    if (!el.checkValidity()) { el.classList.add('invalid'); firstBad = firstBad || el; }
+                });
+                if (firstBad) {
+                    errBox.textContent = 'Please fill in all required fields correctly.';
+                    firstBad.focus();
+                    return false;
+                }
+                errBox.textContent = '';
+                return true;
+            }
+
+            form.querySelector('[data-next]').addEventListener('click', () => {
+                if (validate(steps[0])) show(2);
+            });
+            form.querySelector('[data-back]').addEventListener('click', () => show(1));
+
+            form.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', () => {
+                const text = btn.dataset.copy || document.getElementById('upiId').textContent;
+                navigator.clipboard.writeText(text).then(() => { btn.innerHTML = '<i class="fas fa-check"></i> Copied'; });
+            }));
+
+            txn.addEventListener('input', () => { txn.value = txn.value.replace(/\s+/g, '').toUpperCase(); });
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+                const step2 = steps[1];
+                const errBox = step2.querySelector('.form-error');
+                if (!validate(step2)) return;
+                if (!/^[A-Z0-9]{8,35}$/.test(txn.value)) {
+                    txn.classList.add('invalid');
+                    errBox.textContent = 'Please enter a valid Transaction ID / UTR (letters and numbers only).';
+                    txn.focus();
+                    return;
+                }
+                const btn = document.getElementById('submitBtn');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting…';
+                try {
+                    const res = await fetch('https://splitforms.com/api/submit', {
+                        method: 'POST',
+                        headers: { Accept: 'application/json' },
+                        body: new FormData(form)
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.success) {
+                        const booking = {
+                            name: form.full_name.value, email: form.email.value, mobile: form.mobile.value,
+                            institution: form.institution.value, category: cat.value, day: day.value,
+                            role: form.hot_seat_role.value, method: form.payment_method.value,
+                            txn: txn.value, amount: form.amount_paid.value, date: form.payment_date.value,
+                            at: new Date().toISOString()
+                        };
+                        try { sessionStorage.setItem('delradBooking', JSON.stringify(booking)); } catch (_) {}
+                        location.href = 'confirmed.html';
+                        return;
+                    } else if (res.status === 429) {
+                        errBox.textContent = 'Too many attempts. Please wait a minute and try again.';
+                    } else {
+                        errBox.textContent = (data.message || 'Submission failed.') + ' Please try again or contact us at +91-9811135957.';
+                    }
+                } catch (err) {
+                    errBox.textContent = 'Network error. Please check your connection and try again.';
+                }
+                btn.disabled = false;
+                btn.innerHTML = 'Complete Registration';
+            });
+        })();
+    </script>
 </body>
 </html>

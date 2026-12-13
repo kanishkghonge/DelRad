@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | HotSeat@22 – DelRad</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="photos/favicon.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="photos/Delrad-logo.jpg" alt="DelRad Logo">
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="course-design.html">Course Details & Schedule</a>
+                <a href="registration.html">Registration & Payment</a>
+                <a href="scholarship.html">Scholarships</a>
+            </nav>
+            <div class="nav-contact">
+                <span><i class="fas fa-phone"></i> +91-11-71792065</span>
+                <a href="mailto:delrad.in@gmail.com" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 100px;">
+        <section class="section" style="padding-bottom: 3rem;">
+            <div class="container">
+                <div class="confirm-card">
+                    <div class="confirm-badge"><i class="fas fa-check"></i></div>
+                    <h1>Booking Confirmed!</h1>
+                    <p class="confirm-sub" id="confirmGreeting">Thank you for registering for the <strong>22nd Radiology Resident's HOT SEAT Review Course-2027</strong>.</p>
+
+                    <div class="booking-details" id="bookingDetails" hidden>
+                        <div><span>Name</span><strong data-k="name"></strong></div>
+                        <div><span>Email</span><strong data-k="email"></strong></div>
+                        <div><span>Mobile</span><strong data-k="mobile"></strong></div>
+                        <div><span>Institution</span><strong data-k="institution"></strong></div>
+                        <div><span>Registration</span><strong data-k="category"></strong></div>
+                        <div><span>HOT SEAT</span><strong data-k="role"></strong></div>
+                        <div><span>Payment</span><strong data-k="payment"></strong></div>
+                        <div><span>Transaction ID</span><strong data-k="txn"></strong></div>
+                    </div>
+
+                    <div class="event-strip">
+                        <div><i class="fas fa-calendar-alt"></i> 19th, 20th &amp; 21st February 2027</div>
+                        <div><i class="fas fa-clock"></i> 8:00 AM onwards (registration desk opens 8 AM)</div>
+                        <div><i class="fas fa-map-marker-alt"></i> Auditorium, Indraprastha Apollo Hospital, Sarita Vihar, New Delhi</div>
+                    </div>
+
+                    <p class="confirm-note"><i class="fas fa-envelope-open-text"></i> Your payment will be verified and you will receive an <strong>acknowledgement email within a week</strong>. Please keep your transaction ID safe and carry a copy of this confirmation to the venue.</p>
+
+                    <div class="confirm-actions">
+                        <a href="photos/HotSeat22-Course-Schedule-2027.pdf" download class="btn btn-pink"><i class="fas fa-download"></i> Download Course Schedule (PDF)</a>
+                        <button type="button" class="btn btn-outline" onclick="window.print()"><i class="fas fa-print"></i> Print / Save Confirmation</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-light" id="courseschedule" style="padding-top: 3rem;">
+            <div class="container">
+                <h2 class="section-title text-center">Course Schedule</h2>
+                <p class="text-center mb-4">HotSeat@22 – Where Radiology Residents turn Pressure into Performance</p>
+                <div data-schedule class="schedule"></div>
+                <div class="text-center mt-4">
+                    <a href="photos/HotSeat22-Course-Schedule-2027.pdf" download class="btn btn-primary"><i class="fas fa-download"></i> Download Schedule (PDF)</a>
+                    <a href="registration.html#instruction" class="btn btn-outline">Instructions for Delegates</a>
+                </div>
+                <p class="text-center text-muted mt-4">Any query? 📞 +91-11-71792065, +91-9811135957 • ✉ radiologyhotseatreviews@gmail.com</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <img src="photos/Delrad-logo.jpg" alt="DelRad Logo" class="footer-logo mb-3" style="max-width: 150px; border-radius: 8px;">
+                    <p>Exam-oriented Comprehensive Courses for Post-Graduate Radiology Students</p>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone text-primary"></i> +91-11-71792065, +91-9811135957</p>
+                    <p><i class="fas fa-envelope text-primary"></i> <a href="mailto:delrad.in@gmail.com">delrad.in@gmail.com</a></p>
+                    <p><i class="fas fa-envelope text-primary"></i> <a href="mailto:radiologyhotseatreviews@gmail.com">radiologyhotseatreviews@gmail.com</a></p>
+                    <p><i class="fab fa-facebook text-primary"></i> Facebook: DelRad</p>
+                </div>
+                <div class="footer-location">
+                    <h3>Location</h3>
+                    <p><i class="fas fa-map-marker-alt text-primary"></i> Auditorium, Indraprastha Apollo Hospital, Sarita Vihar, New Delhi, India</p>
+                    <a href="https://www.google.com/maps/dir/28.5342592,77.366896/Auditorium,+Apollo+Hospital+Indraprastha,+Sarita+Vihar,+New+Delhi,+India+google+map" target="_blank" class="btn btn-outline mt-2 btn-sm">Get Directions</a>
+                </div>
+            </div>
+            <div class="footer-bottom text-center mt-4 pt-3 border-top">
+                <p>&copy; 2027 DelRad - Radiology Resident Courses. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="hotseat22.js"></script>
+    <script>
+        (function () {
+            let b = null;
+            try { b = JSON.parse(sessionStorage.getItem('delradBooking')); } catch (_) {}
+            if (!b) return;
+            const box = document.getElementById('bookingDetails');
+            const vals = {
+                name: b.name, email: b.email, mobile: b.mobile, institution: b.institution,
+                category: b.category + (b.day ? ' – ' + b.day : ''), role: b.role,
+                payment: b.method + (b.amount ? ' • ₹' + b.amount : '') + (b.date ? ' • ' + new Date(b.date).toLocaleDateString('en-IN') : ''),
+                txn: b.txn
+            };
+            box.querySelectorAll('[data-k]').forEach(el => { el.textContent = vals[el.dataset.k] || '—'; });
+            box.hidden = false;
+            document.getElementById('confirmGreeting').innerHTML = '';
+            document.getElementById('confirmGreeting').append('Thank you, ' + b.name + '! Your seat for the ');
+            const s = document.createElement('strong'); s.textContent = "22nd Radiology Resident's HOT SEAT Review Course-2027";
+            document.getElementById('confirmGreeting').append(s, ' is booked.');
+        })();
+    </script>
+</body>
+</html>
