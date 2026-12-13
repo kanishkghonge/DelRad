@@ -462,3 +462,20 @@ a { text-decoration: none; color: inherit; }
 .pay-amount { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; background: white; border: 2px solid var(--accent); border-radius: 12px; padding: 0.5rem 1rem; margin-bottom: 1rem; font-weight: 600; color: var(--text-dark); }
 .pay-amount strong { font-size: 1.5rem; color: var(--accent); }
 .pay-amount span { font-size: 0.85rem; color: var(--text-main); font-weight: 500; }
+
+/* WhatsApp floating button */
+.wa-float {
+    position: fixed; right: 20px; bottom: 20px; z-index: 1000;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px; border-radius: 999px;
+    background: #25d366; color: #fff; text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(37, 211, 102, 0.55); color: #fff; }
+.wa-label { font-weight: 600; font-size: 0.95rem; padding-right: 6px; white-space: nowrap; }
+@media (max-width: 768px) {
+    .wa-float { right: 14px; bottom: 14px; }
+    .wa-label { display: none; }
+}
+@media print { .wa-float { display: none; } }
