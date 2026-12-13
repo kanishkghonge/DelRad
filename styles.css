@@ -462,6 +462,7 @@ a { text-decoration: none; color: inherit; }
 .pay-amount { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem; background: white; border: 2px solid var(--accent); border-radius: 12px; padding: 0.5rem 1rem; margin-bottom: 1rem; font-weight: 600; color: var(--text-dark); }
 .pay-amount strong { font-size: 1.5rem; color: var(--accent); }
 .pay-amount span { font-size: 0.85rem; color: var(--text-main); font-weight: 500; }
+.elegant-slide.fit { object-fit: contain; }
 
 /* WhatsApp floating button */
 .wa-float {
@@ -479,3 +480,24 @@ a { text-decoration: none; color: inherit; }
     .wa-label { display: none; }
 }
 @media print { .wa-float { display: none; } }
+
+/* --- HERO FEATURED PHOTO --- */
+.hero-feature { position: relative; margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.12); aspect-ratio: 4/3; }
+.hero-feature img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-feature figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 1.5rem 1.2rem; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; display: flex; flex-direction: column; }
+.hero-feature figcaption strong { font-family: 'Outfit', sans-serif; font-size: 1.3rem; }
+.hero-feature figcaption span { font-size: 0.9rem; opacity: 0.85; }
+
+/* --- GLIMPSES: infinite scrolling strip (FMRC style) --- */
+.glimpses { padding: 5rem 0 4rem; }
+.marquee { position: relative; overflow: hidden; padding: 2rem 0; }
+.marquee::before, .marquee::after { content: ''; position: absolute; top: 0; width: 120px; height: 100%; z-index: 2; pointer-events: none; }
+.marquee::before { left: 0; background: linear-gradient(to right, var(--bg-alt), transparent); }
+.marquee::after { right: 0; background: linear-gradient(to left, var(--bg-alt), transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-track img { height: 240px; width: auto; margin-right: 20px; border-radius: 14px; object-fit: cover; box-shadow: 0 10px 25px rgba(2,132,199,0.12); border: 1px solid var(--border-color); transition: var(--transition); }
+.marquee-track img:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(236,72,153,0.2); border-color: var(--primary); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 768px) { .marquee-track img { height: 170px; } .marquee::before, .marquee::after { width: 40px; } }
+@media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee-track { animation: none; } }
