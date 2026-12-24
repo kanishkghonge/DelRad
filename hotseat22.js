@@ -1,5 +1,6 @@
 // HotSeat@22 – course schedule & highlights (from the organiser layout PDF, Feb 2027).
-// Any element with data-schedule gets the 3-day schedule; data-highlights gets the highlight cards.
+// Any element with data-schedule gets the 3-day schedule; data-highlights gets the highlight cards;
+// data-faculty gets the faculty list. The brochure (brochure/brochure.html) uses this file too.
 (function () {
     const SCHEDULE = [
         {
@@ -85,6 +86,25 @@
         ['fa-comments', 'Personalized Feedback', 'Faculty interaction to understand strengths & weaknesses.']
     ];
 
+    const FACULTY = [
+        ['Dr. Anjali Prakash', 'LNJP Hospital & Maulana Azad Medical College, New Delhi'],
+        ['Dr. Shibani Mehra', 'RML Hospital & ABVIMS, New Delhi'],
+        ['Dr. Rohini Gupta', 'Safdarjung Hospital & VMMC, New Delhi'],
+        ['Dr. Sapna Singh', 'LNJP Hospital & Maulana Azad Medical College, New Delhi'],
+        ['Dr. Devasenathipathy K', 'AIIMS, New Delhi'],
+        ['Dr. Atin Kumar', 'AIIMS, New Delhi'],
+        ['Dr. Swapnil Seth', 'Sir Gangaram Hospital, New Delhi'],
+        ['Dr. Amit Sahu', 'Max Superspeciality Hospital, Saket, New Delhi'],
+        ['Dr. Abhishek Bansal', 'Aakash Hospital, Dwarka, New Delhi'],
+        ['Dr. Sundeep Malla', 'Amrita Hospital, Faridabad, Delhi NCR'],
+        ['Dr. Shelly Sharma', 'Indraprastha Apollo Hospital, New Delhi'],
+        ['Dr. Malvika Gulati', 'Indraprastha Apollo Hospital, New Delhi'],
+        ['Dr. Surabhi Gupta', 'Indraprastha Apollo Hospital, New Delhi'],
+        ['Dr. Sandeep Vohra', 'Indraprastha Apollo Hospital, New Delhi'],
+        ['Dr. Nidhi Goyal', 'Indraprastha Apollo Hospital, New Delhi'],
+        ['Dr. Nitin P. Ghonge', 'Indraprastha Apollo Hospital, New Delhi']
+    ];
+
     const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
     function topic(text) {
@@ -123,6 +143,11 @@
             </div>`).join('');
     }
 
+    function renderFaculty(root) {
+        root.innerHTML = FACULTY.map(([name, place]) => `<li><strong>${esc(name)}</strong><span>${esc(place)}</span></li>`).join('');
+    }
+
+    document.querySelectorAll('[data-faculty]').forEach(renderFaculty);
     document.querySelectorAll('[data-schedule]').forEach(renderSchedule);
     document.querySelectorAll('[data-highlights]').forEach(renderHighlights);
 })();
