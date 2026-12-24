@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>HotSeat@22 – Course Brochure 2027 | DelRad</title>
+<!-- Source of the course brochure. Run "python brochure/build.py" to regenerate the PDFs and page images.
+     Schedule and highlights come from ../hotseat22.js, so they always match the website. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root { --primary:#0284c7; --primary-light:#e0f2fe; --primary-dark:#0369a1; --accent:#ec4899; --accent-dark:#be185d; --accent-light:#fce7f3;
+        --bg-alt:#f8fafc; --dark:#0f172a; --main:#334155; --border:#e2e8f0; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body { font-family:'Inter',sans-serif; font-size:11pt; line-height:1.45; color:var(--main); background:#cbd5e1; }
+h1,h2,h3,h4 { font-family:'Outfit',sans-serif; font-weight:800; color:var(--dark); line-height:1.15; }
+ul,ol { list-style:none; }
+
+/* .sheet carries 3mm bleed on every side; .page trims it to A4 unless ?bleed is set */
+.page { width:210mm; height:297mm; overflow:hidden; margin:0 auto 8mm; }
+.sheet { width:216mm; height:303mm; margin:-3mm; padding:17mm 18mm 21mm; position:relative; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+.bleed .page { width:216mm; height:303mm; }
+.bleed .sheet { margin:0; }
+@media print { body { background:#fff; } .page { margin:0; break-after:page; } .page:last-of-type { break-after:auto; } }
+
+.tint { background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 40%,#fdf2f8 80%,#fff 100%); }
+.head { margin-bottom:6mm; }
+.head h2 { font-size:29pt; letter-spacing:-.5px; }
+.head p { font-size:12pt; margin-top:1mm; }
+.head::after { content:''; display:block; width:28mm; height:1.4mm; border-radius:1mm; margin-top:3mm; background:linear-gradient(90deg,var(--primary),var(--accent)); }
+.foot { position:absolute; left:18mm; right:18mm; bottom:10mm; display:flex; justify-content:space-between; font-size:9pt; color:#64748b; }
+.foot b { color:var(--primary-dark); }
+
+/* Cover */
+.cover { padding:0; }
+.logos { display:flex; justify-content:space-between; align-items:center; padding:13mm 18mm 6mm; background:#fff; }
+.logos .d { height:17mm; } .logos .a { height:25mm; }
+.hero { flex:1; min-height:0; padding:9mm 18mm 8mm; display:flex; flex-direction:column; }
+.badge { align-self:flex-start; background:#fff; border:.4mm solid #bae6fd; color:var(--primary-dark); border-radius:10mm; padding:1.8mm 6mm; font-size:10.5pt; font-weight:700; letter-spacing:.8px; }
+.hero h1 { font-size:41pt; letter-spacing:-1px; margin:5mm 0 3mm; line-height:1.04; }
+.hero h1 em { font-style:normal; color:var(--accent-dark); }
+.hero .q { font-size:15pt; font-weight:600; color:var(--primary-dark); }
+.hero .photo { flex:1; min-height:0; margin:6mm 0; border-radius:6mm; overflow:hidden; }
+.hero .photo img { width:100%; height:100%; object-fit:cover; object-position:50% 45%; display:block; }
+.facts { display:grid; grid-template-columns:1fr 1.45fr; gap:5mm; }
+.fact { background:#fff; border:.3mm solid var(--border); border-radius:5mm; padding:4.5mm 5mm; display:flex; gap:4mm; align-items:center; }
+.ico { flex:0 0 12mm; height:12mm; border-radius:3.5mm; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--primary),var(--accent)); color:#fff; font-size:14pt; }
+.fact strong { display:block; font-family:'Outfit'; font-size:15pt; line-height:1.2; color:var(--dark); }
+.band { flex:none; background:var(--dark); color:#e2e8f0; padding:7mm 18mm 12mm; display:flex; align-items:center; justify-content:space-between; gap:8mm; }
+.band h3 { color:#fff; font-size:19pt; } .band p { font-size:12pt; margin-top:1mm; }
+.band img { width:27mm; height:27mm; background:#fff; border-radius:3mm; display:block; }
+
+/* Highlights */
+.hl { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:3mm 5mm; min-height:0; }
+.hl-card { display:flex; gap:4mm; align-items:center; background:#fff; border:.3mm solid var(--border); border-radius:4.5mm; padding:2mm 4.5mm; }
+.hl-ico { flex:0 0 12mm; height:12mm; border-radius:3.5mm; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--primary),var(--accent)); color:#fff; font-size:14pt; }
+.hl-card h4 { font-size:12.5pt; margin-bottom:.6mm; } .hl-card p { font-size:10.5pt; line-height:1.38; }
+.callout { margin-top:4mm; background:var(--primary-light); border-left:1.6mm solid var(--primary); border-radius:3mm; padding:4mm 6mm; color:#075985; font-weight:500; }
+
+/* Schedule */
+.sch-tabs { display:none; }
+.sch-panel { flex:1; display:flex; flex-direction:column; border:.3mm solid var(--border); border-radius:5mm; overflow:hidden; }
+.sch-head { background:#073763; color:#fff; font-family:'Outfit'; font-weight:700; font-size:17pt; padding:3.5mm 6mm; }
+.sch-themes { display:flex; flex-wrap:wrap; gap:1.6mm; padding:3mm 6mm; background:#e8f6fb; }
+.sch-themes span { background:#fff; color:#075985; border-radius:5mm; padding:.8mm 3.2mm; font-size:9.5pt; font-weight:600; }
+.sch-rows { flex:1; display:flex; flex-direction:column; }
+.sch-row { flex:1 0 auto; display:grid; grid-template-columns:45mm 1fr; border-bottom:.3mm solid var(--border); }
+.sch-time { display:flex; align-items:center; padding:1.2mm 2mm 1.2mm 5mm; background:#f0f9fc; color:#073763; font-weight:700; font-size:10.5pt; border-left:1.2mm solid transparent; white-space:nowrap; }
+.sch-topic { align-self:center; padding:1.2mm 5mm; color:var(--dark); font-size:11pt; }
+.sch-topic ul { margin:1mm 0 0 5mm; color:var(--main); font-size:10pt; list-style:disc; }
+.sch-row.break .sch-topic { color:#64748b; } .sch-break-ico { margin-right:2mm; color:#94a3b8; }
+.sch-tag { display:inline-block; font-size:8.5pt; font-weight:700; padding:.4mm 2.2mm; border-radius:1.5mm; margin-right:2mm; background:var(--primary-light); color:var(--primary-dark); }
+.hot .sch-tag { background:#ffe4e6; color:#be123c; } .hot .sch-time { border-left-color:#f43f5e; }
+.demo .sch-tag { background:#ede9fe; color:#6d28d9; }
+.osce .sch-tag,.spot .sch-tag { background:#fef3c7; color:#92400e; }
+.film .sch-tag,.award .sch-tag { background:#dcfce7; color:#166534; }
+.sch-notes { background:var(--primary-dark); color:#fff; padding:3mm 6mm 3mm 11mm; font-size:9.8pt; list-style:disc; }
+
+/* People */
+.people { display:grid; grid-template-columns:repeat(6,1fr); gap:4mm; }
+.person { grid-column:span 2; text-align:center; border:.3mm solid var(--border); border-top:1.2mm solid var(--primary); border-radius:4mm; padding:7mm 3mm; background:#fff; }
+.person.wide { grid-column:span 3; }
+.person i { width:13mm; height:13mm; border-radius:50%; background:var(--primary-light); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size:15pt; margin-bottom:2.5mm; }
+.person h3 { font-size:14pt; } .person p { color:var(--accent-dark); font-weight:600; font-size:10pt; margin-top:1mm; }
+.sub { font-size:19pt; margin:8mm 0 4mm; }
+.faculty { background:linear-gradient(135deg,#f0f9ff,#fdf2f8); border:.3mm solid #bae6fd; border-radius:5mm; padding:10mm 9mm; }
+.faculty h3 { font-size:17pt; margin-bottom:2mm; } .faculty p { font-size:12pt; }
+.faculty ul { display:grid; grid-template-columns:1fr 1fr; gap:2mm 8mm; font-size:12pt; color:var(--dark); font-weight:600; }
+.faculty li span { display:block; font-weight:400; font-size:10pt; color:var(--main); }
+.duo { height:52mm; display:grid; grid-template-columns:1fr 1fr; gap:5mm; margin-top:9mm; }
+figure { position:relative; border-radius:4mm; overflow:hidden; min-height:0; }
+figure img { width:100%; height:100%; object-fit:cover; display:block; }
+.cap { font-size:10pt; color:#64748b; margin-top:2mm; }
+
+/* Registration */
+table { width:100%; border-collapse:separate; border-spacing:0; border-radius:4mm; overflow:hidden; border:.3mm solid var(--border); }
+th { background:var(--primary-dark); color:#fff; text-align:left; font-size:11.5pt; } th,td { padding:3.2mm 6mm; }
+td { border-top:.3mm solid var(--border); font-size:12.5pt; color:var(--dark); }
+th:last-child,td:last-child { text-align:right; white-space:nowrap; } td:last-child { font-family:'Outfit'; font-weight:800; font-size:17pt; color:var(--primary-dark); }
+.steps { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4mm; }
+.step { background:var(--bg-alt); border:.3mm solid var(--border); border-radius:4mm; padding:4.5mm; }
+.step b { display:block; font-family:'Outfit'; font-size:13pt; color:var(--primary-dark); margin-bottom:1mm; }
+.pay { display:grid; grid-template-columns:1fr 1.25fr; gap:5mm; }
+.card { border:.3mm solid var(--border); border-radius:4mm; padding:5mm; background:#fff; }
+.card h3 { font-size:14pt; margin-bottom:2.5mm; color:var(--primary-dark); }
+.upi { display:flex; gap:4mm; align-items:center; } .upi img { width:32mm; height:32mm; }
+.card li { padding:1.1mm 0; } .card strong { color:var(--dark); }
+.regcta { margin-top:6mm; flex:1; max-height:44mm; display:flex; align-items:center; gap:7mm; border-radius:5mm; padding:5mm 7mm; background:linear-gradient(135deg,var(--primary-dark),#075985); color:#fff; }
+.regcta img { width:31mm; height:31mm; background:#fff; border-radius:3mm; } .regcta h3 { color:#fff; font-size:19pt; margin-bottom:1mm; } .regcta p { font-size:12pt; }
+
+/* Glimpses / back cover */
+.back { padding:17mm 0 0; }
+.back .in { padding:0 18mm; flex:1; min-height:0; display:flex; flex-direction:column; }
+.mosaic { flex:1; min-height:0; display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:1.25fr 1fr 1fr; gap:3.5mm; }
+.mosaic figure { grid-column:span 2; } .mosaic .w3 { grid-column:span 3; }
+.quote { margin:5mm 0; border-left:1.6mm solid var(--accent); background:#fdf2f8; border-radius:3mm; padding:4mm 6mm; font-size:11.3pt; color:var(--dark); }
+.quote span { display:block; font-size:10pt; color:var(--accent-dark); font-weight:600; margin-top:1mm; }
+.contact { background:var(--dark); color:#e2e8f0; padding:7mm 18mm 12mm; display:grid; grid-template-columns:1fr 1.1fr auto; gap:7mm; align-items:center; font-size:10.5pt; }
+.contact h3 { color:#fff; font-size:14pt; margin-bottom:1.5mm; } .contact li { padding:.5mm 0; } .contact i { width:5mm; color:#7dd3fc; }
+.contact img { width:27mm; height:27mm; background:#fff; border-radius:3mm; display:block; }
+</style>
+</head>
+<body>
+
+<section class="page"><div class="sheet cover">
+  <div class="logos"><img class="d" src="img/delrad-logo.png" alt="DelRad – Radiology Resident Courses"><img class="a" src="../photos/apollo-logo.jpg" alt="Indraprastha Apollo Hospitals"></div>
+  <div class="hero tint">
+    <span class="badge">HOTSEAT@22 &nbsp;•&nbsp; ONSITE &nbsp;•&nbsp; FEBRUARY 2027</span>
+    <h1>22nd Radiology Resident’s<br><em>HOT SEAT</em><br>Review Course 2027</h1>
+    <p class="q">“Where Radiology Residents turn Pressure into Performance”</p>
+    <div class="photo"><img src="img/cover.jpg" alt="Residents gathered around the X-ray viewbox during a HOT SEAT course"></div>
+    <div class="facts">
+      <div class="fact"><div class="ico"><i class="fas fa-calendar-alt"></i></div><div><strong>19, 20 &amp; 21 February 2027</strong>8 AM to 8 PM</div></div>
+      <div class="fact"><div class="ico"><i class="fas fa-map-marker-alt"></i></div><div><strong>Auditorium, Indraprastha Apollo Hospital</strong>Sarita Vihar, New Delhi, India</div></div>
+    </div>
+  </div>
+  <div class="band"><div><h3>Register at www.delrad.in</h3><p>Exam-oriented comprehensive course for MD, DNB &amp; DMRD residents</p><p>WhatsApp: +91-9910783148</p></div><img src="img/qr-register.svg" alt="QR code: online registration"></div>
+</div></section>
+
+<section class="page"><div class="sheet tint">
+  <div class="head"><h2>Course Highlights</h2><p>Exam-oriented Comprehensive Course for Radiology Post-Graduate Students</p></div>
+  <div class="hl" data-highlights></div>
+  <p class="callout">Designed for exam-going post-graduate students preparing for the practical component of Radiology MD, DNB, DMRD or any other examination in Radiology.</p>
+  <div class="foot"></div>
+</div></section>
+
+<div data-schedule hidden></div>
+<section class="page"><div class="sheet" data-day="0"><div class="head"><h2>Course Schedule – Day 1</h2></div><div class="foot"></div></div></section>
+<section class="page"><div class="sheet" data-day="1"><div class="head"><h2>Course Schedule – Day 2</h2></div><div class="foot"></div></div></section>
+<section class="page"><div class="sheet" data-day="2"><div class="head"><h2>Course Schedule – Day 3</h2></div><div class="foot"></div></div></section>
+
+<section class="page"><div class="sheet">
+  <div class="head"><h2>Faculty &amp; Organising Team</h2></div>
+  <div class="faculty" id="faculty"></div>
+  <h3 class="sub">Organising Team</h3>
+  <div class="people">
+    <div class="person"><i class="fas fa-user-md"></i><h3>Dr. Veena Chowdhury</h3><p>Course Patron</p></div>
+    <div class="person"><i class="fas fa-user-md"></i><h3>Dr. Nitin P. Ghonge</h3><p>Course Coordinator</p></div>
+    <div class="person"><i class="fas fa-user-md"></i><h3>Dr. Nidhi Goyal</h3><p>Co-Coordinator</p></div>
+    <div class="person wide"><i class="fas fa-user-md"></i><h3>Dr. Sandeep Vohra</h3><p>Department Clinical Coordinator</p></div>
+    <div class="person wide"><i class="fas fa-user-md"></i><h3>Dr. Anupam Sibal</h3><p>Apollo Group Medical Director</p></div>
+  </div>
+  <div class="duo"><figure><img src="img/team-a.jpg" alt=""></figure><figure><img src="img/team-b.jpg" alt=""></figure></div>
+  <p class="cap">At the 10th Radiology Resident’s HOT SEAT Review Course, 2020</p>
+  <div class="foot"></div>
+</div></section>
+
+<section class="page"><div class="sheet">
+  <div class="head"><h2>Registration Details</h2></div>
+  <table><thead><tr><th>Registration Category</th><th>Course Fee</th></tr></thead><tbody>
+    <tr><td><strong>Early</strong> – on or before 31st January 2027</td><td>₹8,000</td></tr>
+    <tr><td><strong>Regular</strong> – after 31st January 2027</td><td>₹9,000</td></tr>
+    <tr><td><strong>Single day</strong> – Day 1, 2 or 3</td><td>₹3,500</td></tr>
+  </tbody></table>
+  <h3 class="sub">How to register</h3>
+  <div class="steps">
+    <div class="step"><b>1. Fill in the form</b>Enter your details at www.delrad.in</div>
+    <div class="step"><b>2. Pay the fee</b>By UPI or NEFT / IMPS, using the details below</div>
+    <div class="step"><b>3. Enter your UTR</b>Add the Transaction ID in the form to confirm your booking</div>
+  </div>
+  <h3 class="sub">Payment</h3>
+  <div class="pay">
+    <div class="card"><h3>UPI</h3><div class="upi"><img src="../photos/qrcode.jpg" alt="UPI payment QR code"><div>Scan with any UPI app, or pay to<br><strong>9811135957m@pnb</strong></div></div></div>
+    <div class="card"><h3>NEFT / IMPS</h3><ul>
+      <li>Account name: <strong>RADIOLOGY RESIDENT COURSES</strong></li>
+      <li>A/c no.: <strong>50762413000947</strong></li>
+      <li>IFSC: <strong>PUNB0507610</strong></li>
+      <li>Punjab National Bank, Apollo Hospital Branch, Sarita Vihar, New Delhi-110076</li></ul></div>
+  </div>
+  <div class="regcta"><img src="img/qr-register.svg" alt="QR code: online registration"><div><h3>Scan to register online</h3><p>www.delrad.in</p><p>Your booking is confirmed only after you submit the form with your Transaction ID (UTR).</p></div></div>
+  <div class="foot"></div>
+</div></section>
+
+<section class="page"><div class="sheet back">
+  <div class="in">
+    <div class="head"><h2>Glimpses of Previous Courses</h2></div>
+    <div class="mosaic">
+      <figure class="w3"><img src="img/viva.jpg" alt="Faculty discussing a case with residents"></figure>
+      <figure class="w3"><img src="img/auditorium.jpg" alt="Packed auditorium during a session"></figure>
+      <figure><img src="img/viewbox.jpg" alt="Faculty reviewing X-rays with residents"></figure>
+      <figure><img src="img/demo.jpg" alt="Residents at a demo station"></figure>
+      <figure><img src="img/lamp.jpg" alt="Lamp lighting at the inauguration" style="object-position:50% 25%"></figure>
+      <figure><img src="img/filmreading.jpg" alt="Resident at the film reading session"></figure>
+      <figure><img src="img/lecture.jpg" alt="Residents attending a lecture"></figure>
+      <figure><img src="img/faculty-lecture.jpg" alt="Faculty lecture to a full auditorium"></figure>
+    </div>
+    <div class="quote">“It has been the best course for the exam-going Radiology students attended by me.”<span>Dr. Lily Ghosh, attended the 6th course</span></div>
+  </div>
+  <div class="contact">
+    <div><h3>Contact Us</h3><ul><li><i class="fas fa-phone"></i> +91-11-71792065</li><li><i class="fas fa-mobile-alt"></i> +91-9811135957</li><li><i class="fab fa-whatsapp"></i> +91-9910783148</li></ul></div>
+    <div><ul><li><i class="fas fa-globe"></i> www.delrad.in</li><li><i class="fas fa-envelope"></i> delrad.in@gmail.com</li><li><i class="fas fa-envelope"></i> radiologyhotseatreviews@gmail.com</li><li><i class="fab fa-facebook"></i> Facebook: DelRad</li></ul></div>
+    <img src="img/qr-register.svg" alt="QR code: online registration">
+  </div>
+</div></section>
+
+<script src="../hotseat22.js"></script>
+<script>
+// Add confirmed 2027 faculty here, one per line: ['Dr. Full Name', 'Institution'],  then run build.py
+const FACULTY = [
+];
+
+document.querySelectorAll('[data-day]').forEach(s => s.insertBefore(document.querySelector(`[data-schedule] .sch-panel[data-i="${s.dataset.day}"]`), s.querySelector('.foot')));
+document.querySelector('[data-schedule]').remove();
+document.getElementById('faculty').innerHTML = '<h3>Course Faculty</h3>' + (FACULTY.length
+    ? '<ul>' + FACULTY.map(([n, i]) => `<li>${n}<span>${i || ''}</span></li>`).join('') + '</ul>'
+    : '<p>The 2027 faculty list will be announced on <strong>www.delrad.in</strong>.</p>');
+document.querySelectorAll('.page').forEach((p, i) => { const f = p.querySelector('.foot'); if (f) f.innerHTML = `<span>22nd HOT SEAT Review Course &nbsp;•&nbsp; 19–21 February 2027</span><b>www.delrad.in &nbsp;•&nbsp; ${i + 1}</b>`; });
+const bleed = location.search.includes('bleed');
+document.documentElement.classList.toggle('bleed', bleed);
+document.head.insertAdjacentHTML('beforeend', `<style>@page { size: ${bleed ? '216mm 303mm' : '210mm 297mm'}; margin: 0; }</style>`);
+</script>
+</body>
+</html>
